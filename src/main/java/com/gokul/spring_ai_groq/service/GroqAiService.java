@@ -3,6 +3,7 @@ package com.gokul.spring_ai_groq.service;
 import com.gokul.spring_ai_groq.model.CountryResponseTemplate;
 import org.springframework.ai.chat.client.AdvisorParams;
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.metadata.ChatResponseMetadata;
 import org.springframework.ai.openai.OpenAiChatModel;
 import org.springframework.stereotype.Service;
 
@@ -21,15 +22,15 @@ public class GroqAiService {
          return chatModel.call(prompt);
     }
 
-    public String getCityCapital(String country){
-        String response;
+    public ChatResponseMetadata getCityCapital(String country){
+        ChatResponseMetadata response;
         if(country!=null){
             response = ChatClient.create(chatModel).prompt()
                     .user(u -> u
                             .text("What is the capital of {country}")
                             .param("country", country))
                     .call()
-                    .content();
+                    .chatResponse().getMetadata();
         }
         else{
             response = ChatClient.create(chatModel).prompt()
@@ -37,7 +38,7 @@ public class GroqAiService {
                             .text("What is the capital of {country}")
                             .param("country", "India"))
                     .call()
-                    .content();
+                    .chatResponse().getMetadata();
         }
         return response;
     }
